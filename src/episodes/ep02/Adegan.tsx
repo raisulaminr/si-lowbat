@@ -7,7 +7,6 @@ import {
   spring,
   staticFile,
   useCurrentFrame,
-  Track,
 } from "remotion";
 import {
   AudioEfek,
@@ -1872,558 +1871,539 @@ export const Adegan: React.FC = () => {
   ));
 
   return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: BIRU_TUA,
-        fontFamily: HURUF,
-        overflow: "hidden",
-      }}
-    >
-      {/* Suara episode, musik latar, dan efek.mp3 tiap ganti shot */}
-      <Track name="suara.mp3">
-        <Audio src={staticFile("ep02/suara.mp3")} durationInFrames={671} />
-        <Audio
-          src={staticFile("ep02/suara.mp3")}
-          from={671}
-          durationInFrames={42}
-          trimBefore={671}
-        />
-        <Audio
-          src={staticFile("ep02/suara.mp3")}
-          from={713}
-          durationInFrames={363}
-          trimBefore={740}
-        />
-        <Audio
-          src={staticFile("ep02/suara.mp3")}
-          from={1076}
-          durationInFrames={18}
-          trimBefore={1202}
-        />
-        <Audio src={staticFile("ep02/suara.mp3")} from={1198} trimBefore={1220} />
-      </Track>
-      <AudioEfek mulaiShot={MULAI_SHOT} />
-      {/* Dentuman tambahan saat gelas pecah (shot 03, frame 44) */}
-      <Sequence
-        from={MULAI_SHOT[2] + 44}
-        durationInFrames={DURASI_EFEK_SUARA}
+    <>
+      <AbsoluteFill
+        style={{
+          backgroundColor: BIRU_TUA,
+          fontFamily: HURUF,
+          overflow: "hidden",
+        }}
       >
-        <Audio src={staticFile("efek.mp3")} volume={0.62} />
-      </Sequence>
-      {/* Efek tambahan saat Icul menyambar HP (shot 10, frame 40) */}
-      <Sequence
-        from={MULAI_SHOT[9] + 40}
-        durationInFrames={DURASI_EFEK_SUARA}
-      >
-        <Audio src={staticFile("efek.mp3")} volume={0.45} />
-      </Sequence>
-      {/* Efek tambahan saat jempol salah tap (shot 14, frame 46) */}
-      <Sequence
-        from={MULAI_SHOT[13] + 46}
-        durationInFrames={DURASI_EFEK_SUARA}
-      >
-        <Audio src={staticFile("efek.mp3")} volume={0.5} />
-      </Sequence>
-      {/* Efek tambahan saat lampu menyala CEKLEK (shot 17, frame 3) */}
-      <Sequence
-        from={MULAI_SHOT[16] + 3}
-        durationInFrames={DURASI_EFEK_SUARA}
-      >
-        <Audio src={staticFile("efek.mp3")} volume={0.5} />
-      </Sequence>
-      {/* Efek tambahan saat HP Icul mati lagi (shot 18, frame 172) */}
-      <Sequence
-        from={MULAI_SHOT[17] + 172}
-        durationInFrames={DURASI_EFEK_SUARA}
-      >
-        <Audio src={staticFile("efek.mp3")} volume={0.35} />
-      </Sequence>
-
-      {/* Satu layar SVG: dunia di dalam kamera + HUD di luar kamera */}
-      <svg
-        viewBox="0 0 1080 1920"
-        width="100%"
-        height="100%"
-        preserveAspectRatio="xMidYMid slice"
-        style={{ position: "absolute", inset: 0, display: "block" }}
-      >
-        <defs>
-          <radialGradient id="cahaya-hp" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E0F2FE" stopOpacity={0.72} />
-            <stop offset="42%" stopColor="#38BDF8" stopOpacity={0.34} />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
-          </radialGradient>
-          <radialGradient id="sorot-pintu" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FDE68A" stopOpacity={0.24} />
-            <stop offset="100%" stopColor="#FDE68A" stopOpacity={0} />
-          </radialGradient>
-          <linearGradient id="lava-lantai" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#F97316" stopOpacity={0.85} />
-            <stop offset="45%" stopColor="#DC2626" stopOpacity={0.6} />
-            <stop offset="100%" stopColor="#7C2D12" stopOpacity={0} />
-          </linearGradient>
-        </defs>
-
-        <g transform={transformKamera}>
-          {/* ---- Latar belakang & tengah sesuai lokasi ---- */}
-          {lokasi === "ruang-tengah-terang" ? (
-            <>
-              <RuangTengahBelakang nyala={nyalaRuang} saklar={saklarRuang} />
-              <RuangTengahTengah nyala={nyalaRuang} />
-
-              {/* Ledakan marah Mama (shot 19) */}
-              {shot === 18 ? (
-                <g>
-                  <circle
-                    cx={mamaX}
-                    cy={796}
-                    r={520}
-                    fill="url(#ledakan-mama)"
-                    opacity={0.82 * (0.7 + 0.3 * Math.exp(-t / 7))}
-                  />
-                  <g opacity={0.9}>
-                    {Array.from({ length: 18 }, (_, i) => {
-                      const sudut = ((i * 360) / 18 + 10) * (Math.PI / 180);
-                      const r1 = 236 + (i % 3) * 30;
-                      const r2 =
-                        r1 + 92 + 30 * Math.sin(t * 1.35 + i * 1.7);
-                      return (
-                        <line
-                          key={i}
-                          x1={mamaX + Math.cos(sudut) * r1}
-                          y1={796 + Math.sin(sudut) * r1}
-                          x2={mamaX + Math.cos(sudut) * r2}
-                          y2={796 + Math.sin(sudut) * r2}
-                          stroke={i % 2 === 0 ? "#FDE047" : "#FB923C"}
-                          strokeWidth={i % 2 === 0 ? 16 : 10}
-                          strokeLinecap="round"
-                        />
-                      );
-                    })}
-                  </g>
-                </g>
-              ) : null}
-
-              {/* Bayangan lantai */}
-              {bayanganEl}
-              {mamaAktif ? (
-                <ellipse
-                  cx={mamaX}
-                  cy={LANTAI_Y - 2}
-                  rx={shot === 18 || shot === 19 ? 185 : 160}
-                  ry={22}
-                  fill="#000000"
-                  opacity={0.26}
-                />
-              ) : null}
-
-              {/* Shot 17: Mama di belakang Icul; shot 18-20: Icul lalu Mama */}
-              {shot === 16 ? mamaEl : null}
-              {tokohEl}
-              {shot !== 16 ? mamaEl : null}
-
-              {/* HP Icul: disambar Mama, dibaca, lalu mati */}
-              {hpIculEl}
-
-              {/* Efek di depan tokoh */}
-              {keringatEl}
-              {debuEl}
-
-              <RuangTengahDepan nyala={nyalaRuang} />
-            </>
-          ) : null}
-          {lokasi === "kamar" ? (
-            <>
-              <LapisanBelakang geser={0} gelap={gelap} />
-              <LapisanTengah geser={0} gelap={gelap} />
-            </>
-          ) : null}
-          {lokasi === "pintu-kamar" ? (
-            <>
-              <PintuKamarBelakang gelap={gelap} />
-              {lava > 0 ? (
-                <g opacity={lava}>
-                  <rect
-                    x={-240}
-                    y={1292}
-                    width={1560}
-                    height={420}
-                    fill="url(#lava-lantai)"
-                  />
-                  <path
-                    d="M -120 1318 L 60 1306 L 170 1322 L 310 1306 L 450 1324 L 600 1308 L 750 1324 L 900 1308 L 1050 1322 L 1200 1306"
-                    fill="none"
-                    stroke="#FDE047"
-                    strokeWidth={9}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity={0.75 + 0.2 * Math.sin(frame / 5)}
-                  />
-                  <path
-                    d="M -60 1348 L 110 1334 L 250 1352 L 420 1336 L 590 1354 L 760 1338 L 930 1354 L 1120 1336"
-                    fill="none"
-                    stroke="#FB923C"
-                    strokeWidth={7}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    opacity={0.7}
-                  />
-                </g>
-              ) : null}
-              <PintuKamarTengah gelap={gelap} />
-            </>
-          ) : null}
-          {lokasi === "ruang-tengah" ? (
-            <>
-              <RuangTengahBelakang nyala={0} />
-              {/* Shot 09: Icul bersembunyi di balik jemuran (di belakang lapis tengah) */}
-              {shot === 8 ? (
-                <>
-                  {bayanganEl}
-                  {tokohEl}
-                </>
-              ) : null}
-              <RuangTengahTengah nyala={0} />
-
-              {/* HP Mama di atas meja (shot 10) */}
-              {hpMamaAktif && shot === 9 ? (
-                <>
-                  <circle
-                    cx={hpMamaX}
-                    cy={hpMamaY}
-                    r={230}
-                    fill="url(#cahaya-hp)"
-                    opacity={0.4}
-                  />
-                  {hpMamaEl}
-                </>
-              ) : null}
-
-              {shot !== 8 ? (
-                <>
-                  {/* Pendar layar HP di ruang gelap */}
-                  {hpAktif ? (
+        {/* Suara episode, musik latar, dan efek.mp3 tiap ganti shot */}
+        <Audio src={staticFile("ep02/suara.mp3")} />
+        <AudioEfek mulaiShot={MULAI_SHOT} />
+        {/* Dentuman tambahan saat gelas pecah (shot 03, frame 44) */}
+        <Sequence
+          from={MULAI_SHOT[2] + 44}
+          durationInFrames={DURASI_EFEK_SUARA}
+        >
+          <Audio src={staticFile("efek.mp3")} volume={0.62} />
+        </Sequence>
+        {/* Efek tambahan saat Icul menyambar HP (shot 10, frame 40) */}
+        <Sequence
+          from={MULAI_SHOT[9] + 40}
+          durationInFrames={DURASI_EFEK_SUARA}
+        >
+          <Audio src={staticFile("efek.mp3")} volume={0.45} />
+        </Sequence>
+        {/* Efek tambahan saat jempol salah tap (shot 14, frame 46) */}
+        <Sequence
+          from={MULAI_SHOT[13] + 46}
+          durationInFrames={DURASI_EFEK_SUARA}
+        >
+          <Audio src={staticFile("efek.mp3")} volume={0.5} />
+        </Sequence>
+        {/* Efek tambahan saat lampu menyala CEKLEK (shot 17, frame 3) */}
+        <Sequence
+          from={MULAI_SHOT[16] + 3}
+          durationInFrames={DURASI_EFEK_SUARA}
+        >
+          <Audio src={staticFile("efek.mp3")} volume={0.5} />
+        </Sequence>
+        {/* Efek tambahan saat HP Icul mati lagi (shot 18, frame 172) */}
+        <Sequence
+          from={MULAI_SHOT[17] + 172}
+          durationInFrames={DURASI_EFEK_SUARA}
+        >
+          <Audio src={staticFile("efek.mp3")} volume={0.35} />
+        </Sequence>
+      
+        {/* Satu layar SVG: dunia di dalam kamera + HUD di luar kamera */}
+        <svg
+          viewBox="0 0 1080 1920"
+          width="100%"
+          height="100%"
+          preserveAspectRatio="xMidYMid slice"
+          style={{ position: "absolute", inset: 0, display: "block" }}
+        >
+          <defs>
+            <radialGradient id="cahaya-hp" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#E0F2FE" stopOpacity={0.72} />
+              <stop offset="42%" stopColor="#38BDF8" stopOpacity={0.34} />
+              <stop offset="100%" stopColor="#38BDF8" stopOpacity={0} />
+            </radialGradient>
+            <radialGradient id="sorot-pintu" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FDE68A" stopOpacity={0.24} />
+              <stop offset="100%" stopColor="#FDE68A" stopOpacity={0} />
+            </radialGradient>
+            <linearGradient id="lava-lantai" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor="#F97316" stopOpacity={0.85} />
+              <stop offset="45%" stopColor="#DC2626" stopOpacity={0.6} />
+              <stop offset="100%" stopColor="#7C2D12" stopOpacity={0} />
+            </linearGradient>
+          </defs>
+      
+          <g transform={transformKamera}>
+            {/* ---- Latar belakang & tengah sesuai lokasi ---- */}
+            {lokasi === "ruang-tengah-terang" ? (
+              <>
+                <RuangTengahBelakang nyala={nyalaRuang} saklar={saklarRuang} />
+                <RuangTengahTengah nyala={nyalaRuang} />
+      
+                {/* Ledakan marah Mama (shot 19) */}
+                {shot === 18 ? (
+                  <g>
                     <circle
-                      cx={hpX}
-                      cy={hpY}
-                      r={320}
-                      fill="url(#cahaya-hp)"
-                      opacity={0.42}
+                      cx={mamaX}
+                      cy={796}
+                      r={520}
+                      fill="url(#ledakan-mama)"
+                      opacity={0.82 * (0.7 + 0.3 * Math.exp(-t / 7))}
                     />
-                  ) : null}
-                  {hpMamaAktif && shot !== 9 ? (
-                    <circle
-                      cx={hpMamaX}
-                      cy={hpMamaY}
-                      r={260}
-                      fill="url(#cahaya-hp)"
-                      opacity={0.36}
-                    />
-                  ) : null}
-
-                  {bayanganEl}
-                  {tokohEl}
-
-                  {/* Alis marah ala Mama di wajah Icul (shot 11) */}
-                  {alisMarah > 0.01 && tampilIcul ? (
-                    <g
-                      transform={`translate(${x}, ${y - naik}) rotate(${putar}) translate(0, -300) rotate(${miring})`}
-                      opacity={alisMarah}
-                    >
-                      <path
-                        d="M -58 -48 L -14 -28 M 58 -48 L 14 -28"
-                        fill="none"
-                        stroke="#FFFFFF"
-                        strokeWidth={12}
-                        strokeLinecap="round"
-                      />
+                    <g opacity={0.9}>
+                      {Array.from({ length: 18 }, (_, i) => {
+                        const sudut = ((i * 360) / 18 + 10) * (Math.PI / 180);
+                        const r1 = 236 + (i % 3) * 30;
+                        const r2 =
+                          r1 + 92 + 30 * Math.sin(t * 1.35 + i * 1.7);
+                        return (
+                          <line
+                            key={i}
+                            x1={mamaX + Math.cos(sudut) * r1}
+                            y1={796 + Math.sin(sudut) * r1}
+                            x2={mamaX + Math.cos(sudut) * r2}
+                            y2={796 + Math.sin(sudut) * r2}
+                            stroke={i % 2 === 0 ? "#FDE047" : "#FB923C"}
+                            strokeWidth={i % 2 === 0 ? 16 : 10}
+                            strokeLinecap="round"
+                          />
+                        );
+                      })}
                     </g>
-                  ) : null}
-
-                  {hpIculEl}
-                  {hpMamaAktif && shot !== 9 ? hpMamaEl : null}
-                </>
-              ) : null}
-
-              {/* Mama (shot 09-10) */}
-              {mamaAktif ? (
-                <>
+                  </g>
+                ) : null}
+      
+                {/* Bayangan lantai */}
+                {bayanganEl}
+                {mamaAktif ? (
                   <ellipse
                     cx={mamaX}
                     cy={LANTAI_Y - 2}
-                    rx={155}
+                    rx={shot === 18 || shot === 19 ? 185 : 160}
                     ry={22}
                     fill="#000000"
                     opacity={0.26}
                   />
-                  <Mama
-                    x={mamaX}
-                    y={mamaY}
-                    skala={1}
-                    pose={mamaPose}
-                    putar={mamaPutar}
-                    hadap={mamaHadap}
-                    ekspresi={mamaEkspresi}
-                    mulut={mamaMulut}
-                    miring={mamaMiring}
-                    t={t}
-                    kilauKacamata={mamaKilau}
-                    sabar={mamaSabar}
-                    tampilSabar={mamaTampilSabar}
-                  />
-                </>
-              ) : null}
-
-              {/* HP Mama digenggam Mama (shot 09) */}
-              {hpMamaAktif && shot === 8 ? hpMamaEl : null}
-
-              {/* Kerucut senter HP Mama (shot 09) */}
-              {senterAktif ? (
-                <g>
-                  <SinarSenter
-                    x={senterX}
-                    y={senterY}
-                    arah={senterArah}
-                    panjang={720}
-                    bukaan={24}
-                    intensitas={1.5}
-                  />
-                  <SinarSenter
-                    x={senterX}
-                    y={senterY}
-                    arah={senterArah}
-                    panjang={760}
-                    bukaan={30}
-                    intensitas={1.2}
-                  />
-                </g>
-              ) : null}
-
-              {/* Jari/jempol menu hapus (shot 14) */}
-              {jariAktif ? (
-                <g opacity={jariAlpha}>
-                  <line
-                    x1={760}
-                    y1={1270}
-                    x2={700}
-                    y2={1170}
-                    stroke="#FFFFFF"
-                    strokeWidth={58}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1={760}
-                    y1={1270}
-                    x2={700}
-                    y2={1170}
-                    stroke="#FFC83D"
-                    strokeWidth={40}
-                    strokeLinecap="round"
-                  />
-                  <line
-                    x1={700}
-                    y1={1170}
-                    x2={jariTipX}
-                    y2={jariTipY}
-                    stroke="#FFFFFF"
-                    strokeWidth={28}
-                    strokeLinecap="round"
-                  />
-                  <circle cx={jariTipX} cy={jariTipY} r={16} fill="#FFFFFF" />
-                </g>
-              ) : null}
-
-              {/* Cincin tap (shot 14) */}
-              {tapRing > 0.01 ? (
-                <circle
-                  cx={tapRingX}
-                  cy={tapRingY}
-                  r={16 + 38 * (1 - tapRing)}
-                  fill="none"
-                  stroke="#FDE047"
-                  strokeWidth={7}
-                  opacity={tapRing * 0.9}
-                />
-              ) : null}
-
-              {/* Efek di depan tokoh */}
-              {keringatEl}
-              {debuEl}
-
-              <RuangTengahDepan nyala={0} />
-            </>
-          ) : null}
-
-          {/* Pendar cahaya HP di kamar gelap (shot 01) */}
-          {cahayaHp > 0 ? (
-            <g opacity={cahayaHp}>
-              <circle cx={hpX} cy={hpY} r={330} fill="url(#cahaya-hp)" />
-              <ellipse
-                cx={hpX - 30}
-                cy={LANTAI_Y - 10}
-                rx={210}
-                ry={52}
-                fill="#38BDF8"
-                opacity={0.16}
-              />
-            </g>
-          ) : null}
-
-          {/* Sorotan panggung & angin di pintu kamar (shot 07) */}
-          {shot === 6 ? (
-            <>
-              <circle cx={540} cy={770} r={470} fill="url(#sorot-pintu)" />
-              <g
-                fill="none"
-                stroke="#7DD3FC"
-                strokeWidth={6}
-                strokeLinecap="round"
-                opacity={0.18}
-              >
-                {Array.from({ length: 7 }, (_, i) => {
-                  const yGaris = 480 + i * 88;
-                  const geser =
-                    ((frame * (13 + i * 3) + i * 173) % 1560) - 240;
-                  return (
+                ) : null}
+      
+                {/* Shot 17: Mama di belakang Icul; shot 18-20: Icul lalu Mama */}
+                {shot === 16 ? mamaEl : null}
+                {tokohEl}
+                {shot !== 16 ? mamaEl : null}
+      
+                {/* HP Icul: disambar Mama, dibaca, lalu mati */}
+                {hpIculEl}
+      
+                {/* Efek di depan tokoh */}
+                {keringatEl}
+                {debuEl}
+      
+                <RuangTengahDepan nyala={nyalaRuang} />
+              </>
+            ) : null}
+            {lokasi === "kamar" ? (
+              <>
+                <LapisanBelakang geser={0} gelap={gelap} />
+                <LapisanTengah geser={0} gelap={gelap} />
+              </>
+            ) : null}
+            {lokasi === "pintu-kamar" ? (
+              <>
+                <PintuKamarBelakang gelap={gelap} />
+                {lava > 0 ? (
+                  <g opacity={lava}>
+                    <rect
+                      x={-240}
+                      y={1292}
+                      width={1560}
+                      height={420}
+                      fill="url(#lava-lantai)"
+                    />
+                    <path
+                      d="M -120 1318 L 60 1306 L 170 1322 L 310 1306 L 450 1324 L 600 1308 L 750 1324 L 900 1308 L 1050 1322 L 1200 1306"
+                      fill="none"
+                      stroke="#FDE047"
+                      strokeWidth={9}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      opacity={0.75 + 0.2 * Math.sin(frame / 5)}
+                    />
+                    <path
+                      d="M -60 1348 L 110 1334 L 250 1352 L 420 1336 L 590 1354 L 760 1338 L 930 1354 L 1120 1336"
+                      fill="none"
+                      stroke="#FB923C"
+                      strokeWidth={7}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      opacity={0.7}
+                    />
+                  </g>
+                ) : null}
+                <PintuKamarTengah gelap={gelap} />
+              </>
+            ) : null}
+            {lokasi === "ruang-tengah" ? (
+              <>
+                <RuangTengahBelakang nyala={0} />
+                {/* Shot 09: Icul bersembunyi di balik jemuran (di belakang lapis tengah) */}
+                {shot === 8 ? (
+                  <>
+                    {bayanganEl}
+                    {tokohEl}
+                  </>
+                ) : null}
+                <RuangTengahTengah nyala={0} />
+      
+                {/* HP Mama di atas meja (shot 10) */}
+                {hpMamaAktif && shot === 9 ? (
+                  <>
+                    <circle
+                      cx={hpMamaX}
+                      cy={hpMamaY}
+                      r={230}
+                      fill="url(#cahaya-hp)"
+                      opacity={0.4}
+                    />
+                    {hpMamaEl}
+                  </>
+                ) : null}
+      
+                {shot !== 8 ? (
+                  <>
+                    {/* Pendar layar HP di ruang gelap */}
+                    {hpAktif ? (
+                      <circle
+                        cx={hpX}
+                        cy={hpY}
+                        r={320}
+                        fill="url(#cahaya-hp)"
+                        opacity={0.42}
+                      />
+                    ) : null}
+                    {hpMamaAktif && shot !== 9 ? (
+                      <circle
+                        cx={hpMamaX}
+                        cy={hpMamaY}
+                        r={260}
+                        fill="url(#cahaya-hp)"
+                        opacity={0.36}
+                      />
+                    ) : null}
+      
+                    {bayanganEl}
+                    {tokohEl}
+      
+                    {/* Alis marah ala Mama di wajah Icul (shot 11) */}
+                    {alisMarah > 0.01 && tampilIcul ? (
+                      <g
+                        transform={`translate(${x}, ${y - naik}) rotate(${putar}) translate(0, -300) rotate(${miring})`}
+                        opacity={alisMarah}
+                      >
+                        <path
+                          d="M -58 -48 L -14 -28 M 58 -48 L 14 -28"
+                          fill="none"
+                          stroke="#FFFFFF"
+                          strokeWidth={12}
+                          strokeLinecap="round"
+                        />
+                      </g>
+                    ) : null}
+      
+                    {hpIculEl}
+                    {hpMamaAktif && shot !== 9 ? hpMamaEl : null}
+                  </>
+                ) : null}
+      
+                {/* Mama (shot 09-10) */}
+                {mamaAktif ? (
+                  <>
+                    <ellipse
+                      cx={mamaX}
+                      cy={LANTAI_Y - 2}
+                      rx={155}
+                      ry={22}
+                      fill="#000000"
+                      opacity={0.26}
+                    />
+                    <Mama
+                      x={mamaX}
+                      y={mamaY}
+                      skala={1}
+                      pose={mamaPose}
+                      putar={mamaPutar}
+                      hadap={mamaHadap}
+                      ekspresi={mamaEkspresi}
+                      mulut={mamaMulut}
+                      miring={mamaMiring}
+                      t={t}
+                      kilauKacamata={mamaKilau}
+                      sabar={mamaSabar}
+                      tampilSabar={mamaTampilSabar}
+                    />
+                  </>
+                ) : null}
+      
+                {/* HP Mama digenggam Mama (shot 09) */}
+                {hpMamaAktif && shot === 8 ? hpMamaEl : null}
+      
+                {/* Kerucut senter HP Mama (shot 09) */}
+                {senterAktif ? (
+                  <g>
+                    <SinarSenter
+                      x={senterX}
+                      y={senterY}
+                      arah={senterArah}
+                      panjang={720}
+                      bukaan={24}
+                      intensitas={1.5}
+                    />
+                    <SinarSenter
+                      x={senterX}
+                      y={senterY}
+                      arah={senterArah}
+                      panjang={760}
+                      bukaan={30}
+                      intensitas={1.2}
+                    />
+                  </g>
+                ) : null}
+      
+                {/* Jari/jempol menu hapus (shot 14) */}
+                {jariAktif ? (
+                  <g opacity={jariAlpha}>
                     <line
+                      x1={760}
+                      y1={1270}
+                      x2={700}
+                      y2={1170}
+                      stroke="#FFFFFF"
+                      strokeWidth={58}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={760}
+                      y1={1270}
+                      x2={700}
+                      y2={1170}
+                      stroke="#FFC83D"
+                      strokeWidth={40}
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1={700}
+                      y1={1170}
+                      x2={jariTipX}
+                      y2={jariTipY}
+                      stroke="#FFFFFF"
+                      strokeWidth={28}
+                      strokeLinecap="round"
+                    />
+                    <circle cx={jariTipX} cy={jariTipY} r={16} fill="#FFFFFF" />
+                  </g>
+                ) : null}
+      
+                {/* Cincin tap (shot 14) */}
+                {tapRing > 0.01 ? (
+                  <circle
+                    cx={tapRingX}
+                    cy={tapRingY}
+                    r={16 + 38 * (1 - tapRing)}
+                    fill="none"
+                    stroke="#FDE047"
+                    strokeWidth={7}
+                    opacity={tapRing * 0.9}
+                  />
+                ) : null}
+      
+                {/* Efek di depan tokoh */}
+                {keringatEl}
+                {debuEl}
+      
+                <RuangTengahDepan nyala={0} />
+              </>
+            ) : null}
+      
+            {/* Pendar cahaya HP di kamar gelap (shot 01) */}
+            {cahayaHp > 0 ? (
+              <g opacity={cahayaHp}>
+                <circle cx={hpX} cy={hpY} r={330} fill="url(#cahaya-hp)" />
+                <ellipse
+                  cx={hpX - 30}
+                  cy={LANTAI_Y - 10}
+                  rx={210}
+                  ry={52}
+                  fill="#38BDF8"
+                  opacity={0.16}
+                />
+              </g>
+            ) : null}
+      
+            {/* Sorotan panggung & angin di pintu kamar (shot 07) */}
+            {shot === 6 ? (
+              <>
+                <circle cx={540} cy={770} r={470} fill="url(#sorot-pintu)" />
+                <g
+                  fill="none"
+                  stroke="#7DD3FC"
+                  strokeWidth={6}
+                  strokeLinecap="round"
+                  opacity={0.18}
+                >
+                  {Array.from({ length: 7 }, (_, i) => {
+                    const yGaris = 480 + i * 88;
+                    const geser =
+                      ((frame * (13 + i * 3) + i * 173) % 1560) - 240;
+                    return (
+                      <line
+                        key={i}
+                        x1={1260 - geser}
+                        y1={yGaris}
+                        x2={1260 - geser - (150 + (i % 3) * 46)}
+                        y2={yGaris}
+                      />
+                    );
+                  })}
+                </g>
+              </>
+            ) : null}
+      
+            {/* ---- Properti dunia di belakang tokoh ---- */}
+            {pecahanTampil && shot !== 7 ? (
+              <PecahanGelas
+                x={pecahanX}
+                y={pecahanY}
+                skala={pecahanSkala}
+                putar={pecahanPutar}
+                kilau={pecahanKilau}
+              />
+            ) : null}
+            {gelasTampil ? (
+              <GelasMama
+                x={gelasX}
+                y={gelasY}
+                skala={gelasSkala}
+                putar={gelasPutar}
+              />
+            ) : null}
+            {bantalTampil ? (
+              <>
+                <PecahanGelas
+                  x={176}
+                  y={1312}
+                  skala={0.82}
+                  putar={-3}
+                  kilau={0.55 + 0.25 * Math.sin(frame / 7)}
+                />
+                <g
+                  transform={`translate(${BANTAL_X} ${LANTAI_Y}) scale(${1 + 0.07 * bantalRemas}, ${1 - 0.13 * bantalRemas}) translate(${-BANTAL_X} ${-LANTAI_Y})`}
+                >
+                  <DuaBantal x={BANTAL_X} skala={BANTAL_SKALA} />
+                </g>
+              </>
+            ) : null}
+      
+            {/* Bayangan Icul */}
+            {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
+              ? bayanganEl
+              : null}
+      
+            {/* Tokoh Icul */}
+            {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
+              ? tokohEl
+              : null}
+      
+            {/* HP Icul di depan tokoh */}
+            {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
+              ? hpIculEl
+              : null}
+      
+            {/* Efek di depan tokoh: keringat & debu */}
+            {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
+              ? keringatEl
+              : null}
+            {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
+              ? debuEl
+              : null}
+      
+            {/* Bara api melayang di atas lantai lava (shot 08) */}
+            {lava > 0 ? (
+              <g opacity={lava}>
+                {Array.from({ length: 12 }, (_, i) => {
+                  const fase = (frame * 0.018 + i * 0.137) % 1;
+                  const ex = 40 + ((i * 197) % 1000) + Math.sin(frame / 9 + i) * 22;
+                  const ey = 1320 - fase * 330;
+                  return (
+                    <circle
                       key={i}
-                      x1={1260 - geser}
-                      y1={yGaris}
-                      x2={1260 - geser - (150 + (i % 3) * 46)}
-                      y2={yGaris}
+                      cx={ex}
+                      cy={ey}
+                      r={9 - fase * 4}
+                      fill={i % 2 === 0 ? "#FDBA74" : "#FDE047"}
+                      opacity={(1 - fase) * 0.75}
                     />
                   );
                 })}
               </g>
-            </>
-          ) : null}
-
-          {/* ---- Properti dunia di belakang tokoh ---- */}
-          {pecahanTampil && shot !== 7 ? (
-            <PecahanGelas
-              x={pecahanX}
-              y={pecahanY}
-              skala={pecahanSkala}
-              putar={pecahanPutar}
-              kilau={pecahanKilau}
+            ) : null}
+      
+            {/* ---- Lapis depan latar sesuai lokasi ---- */}
+            {lokasi === "kamar" ? (
+              <LapisanDepan geser={0} gelap={gelap} />
+            ) : null}
+            {lokasi === "pintu-kamar" ? <PintuKamarDepan gelap={gelap} /> : null}
+      
+          </g>
+      
+          {/* Kartu penutup layar gelap (shot 21) */}
+          {shot === 20 ? <KartuPenutup t={t} /> : null}
+      
+          {/* HUD SVG di luar kamera */}
+          <HudSvg shot={shot} t={t} durasi={durasi} frame={frame} />
+      
+          {/* Teks komik di layar, tetap di bawah subtitle */}
+          {teksKomik.map((k, i) => (
+            <TeksKomik
+              key={`${shot}-${i}`}
+              teks={k.teks}
+              x={k.x}
+              y={k.y}
+              t={t - k.mulai}
+              durasi={k.durasi}
+              rotasi={k.rotasi}
+              skala={k.skala}
+              warna={k.warna}
             />
-          ) : null}
-          {gelasTampil ? (
-            <GelasMama
-              x={gelasX}
-              y={gelasY}
-              skala={gelasSkala}
-              putar={gelasPutar}
-            />
-          ) : null}
-          {bantalTampil ? (
-            <>
-              <PecahanGelas
-                x={176}
-                y={1312}
-                skala={0.82}
-                putar={-3}
-                kilau={0.55 + 0.25 * Math.sin(frame / 7)}
-              />
-              <g
-                transform={`translate(${BANTAL_X} ${LANTAI_Y}) scale(${1 + 0.07 * bantalRemas}, ${1 - 0.13 * bantalRemas}) translate(${-BANTAL_X} ${-LANTAI_Y})`}
-              >
-                <DuaBantal x={BANTAL_X} skala={BANTAL_SKALA} />
-              </g>
-            </>
-          ) : null}
-
-          {/* Bayangan Icul */}
-          {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
-            ? bayanganEl
-            : null}
-
-          {/* Tokoh Icul */}
-          {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
-            ? tokohEl
-            : null}
-
-          {/* HP Icul di depan tokoh */}
-          {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
-            ? hpIculEl
-            : null}
-
-          {/* Efek di depan tokoh: keringat & debu */}
-          {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
-            ? keringatEl
-            : null}
-          {lokasi !== "ruang-tengah" && lokasi !== "ruang-tengah-terang"
-            ? debuEl
-            : null}
-
-          {/* Bara api melayang di atas lantai lava (shot 08) */}
-          {lava > 0 ? (
-            <g opacity={lava}>
-              {Array.from({ length: 12 }, (_, i) => {
-                const fase = (frame * 0.018 + i * 0.137) % 1;
-                const ex = 40 + ((i * 197) % 1000) + Math.sin(frame / 9 + i) * 22;
-                const ey = 1320 - fase * 330;
-                return (
-                  <circle
-                    key={i}
-                    cx={ex}
-                    cy={ey}
-                    r={9 - fase * 4}
-                    fill={i % 2 === 0 ? "#FDBA74" : "#FDE047"}
-                    opacity={(1 - fase) * 0.75}
-                  />
-                );
-              })}
-            </g>
-          ) : null}
-
-          {/* ---- Lapis depan latar sesuai lokasi ---- */}
-          {lokasi === "kamar" ? (
-            <LapisanDepan geser={0} gelap={gelap} />
-          ) : null}
-          {lokasi === "pintu-kamar" ? <PintuKamarDepan gelap={gelap} /> : null}
-
-        </g>
-
-        {/* Kartu penutup layar gelap (shot 21) */}
-        {shot === 20 ? <KartuPenutup t={t} /> : null}
-
-        {/* HUD SVG di luar kamera */}
-        <HudSvg shot={shot} t={t} durasi={durasi} frame={frame} />
-
-        {/* Teks komik di layar, tetap di bawah subtitle */}
-        {teksKomik.map((k, i) => (
-          <TeksKomik
-            key={`${shot}-${i}`}
-            teks={k.teks}
-            x={k.x}
-            y={k.y}
-            t={t - k.mulai}
-            durasi={k.durasi}
-            rotasi={k.rotasi}
-            skala={k.skala}
-            warna={k.warna}
-          />
-        ))}
-      </svg>
-
-      {/* HUD teks: judul, badge, stempel */}
-      <HudTeks
-        shot={shot}
-        t={t}
-        durasi={durasi}
-        frame={frame}
-        judulOpasitas={judulOpasitas}
-      />
-
-      {/* Kilat putih saat gelas pecah, di bawah subtitle */}
-      <KilatPutih kekuatan={kilat} />
-
-      {/* Subtitle dari naskah episode, selalu di atas semua lapisan */}
-      <Subtitle naskah={NASKAH} />
-
-      {/* Watermark logo studio di kiri atas */}
-      <Watermark />
-    </AbsoluteFill>
+          ))}
+        </svg>
+      
+        {/* HUD teks: judul, badge, stempel */}
+        <HudTeks
+          shot={shot}
+          t={t}
+          durasi={durasi}
+          frame={frame}
+          judulOpasitas={judulOpasitas}
+        />
+      
+        {/* Kilat putih saat gelas pecah, di bawah subtitle */}
+        <KilatPutih kekuatan={kilat} />
+      
+        {/* Subtitle dari naskah episode, selalu di atas semua lapisan */}
+        <Subtitle naskah={NASKAH} />
+      
+        {/* Watermark logo studio di kiri atas */}
+        <Watermark />
+      </AbsoluteFill>
+    </>
   );
 };

@@ -347,7 +347,7 @@ export const hitungKamera = (
       const hening = mudah(potong(t, 156, 198));
       return {
         zoom:
-          interpolate(t, [0, 70, 160, durasi], [1.38, 1.44, 1.46, 1.48], OPSI_JEPIT) +
+          interpolate(t, [0, 70, 140, durasi], [1.38, 1.44, 1.46, 1.48], OPSI_JEPIT) +
           napas.zoom,
         x:
           lerp(566, 555, baca) +
@@ -355,7 +355,7 @@ export const hitungKamera = (
           Math.sin(t / 18) * 5 +
           napas.x,
         y:
-          interpolate(t, [0, 70, 160, durasi], [962, 968, 976, 978], OPSI_JEPIT) +
+          interpolate(t, [0, 70, 140, durasi], [962, 968, 976, 978], OPSI_JEPIT) +
           Math.cos(t / 20) * 4 +
           napas.y,
         rot:
